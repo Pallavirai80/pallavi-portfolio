@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Pallavi Rai — Software Development Engineer with 3+ years Experience."/>
+  <title>Pallavi Rai </title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080b10;
+      --surface: #0e1117;
+      --card: #111620;
+      --border: #1a2030;
+      --accent: #4ade80;
+      --accent2: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #4a5568;
+      --muted2: #718096;
+      --tag-bg: #111e2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(130px); pointer-events: none;
+      z-index: 0; opacity: 0.12;
+    }
+    .orb1 { width: 700px; height: 700px; background: #4ade80; top: -250px; right: -200px; animation: d1 14s ease-in-out infinite alternate; }
+    .orb2 { width: 550px; height: 550px; background: #38bdf8; bottom: -150px; left: -150px; animation: d2 18s ease-in-out infinite alternate; }
+    @keyframes d1 { to { transform: translate(-60px, 50px); } }
+    @keyframes d2 { to { transform: translate(50px, -60px); } }
+
+    .container {
+      position: relative; z-index: 1;
+      max-width: 880px; margin: 0 auto;
+      padding: 0 28px 100px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 72px 0 52px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 230px;
+      gap: 48px;
+      align-items: start;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .hero-tag::before {
+      content: ''; display: block;
+      width: 20px; height: 1px; background: var(--accent);
+    }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 34px; font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.025em;
+      color: #fff; margin-bottom: 10px;
+    }
+    .hero-role {
+      font-size: 13.5px; color: var(--muted2); font-weight: 400; margin-bottom: 6px;
+    }
+    .hero-role span { color: var(--accent2); font-weight: 500; }
+    .hero-summary {
+      margin-top: 16px; font-size: 13px; color: #4a5568;
+      line-height: 1.8; max-width: 480px;
+      border-left: 2px solid var(--border); padding-left: 14px;
+    }
+    .hero-actions {
+      display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; background: var(--accent); color: #050a06;
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; border-radius: 6px;
+      transition: all 0.2s; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: #86efac; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; background: transparent; color: var(--muted2);
+      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; border-radius: 6px;
+      border: 1px solid var(--border); transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+
+    /* Contacts */
+    .hero-contacts { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--muted2); font-size: 12.5px;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--accent); }
+    .contact-icon {
+      width: 30px; height: 30px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: border-color 0.2s;
+    }
+    .contact-item:hover .contact-icon { border-color: var(--accent); }
+    .contact-icon svg { width: 13px; height: 13px; opacity: 0.7; }
+
+    /* Copy email */
+    .copy-email-btn {
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      color: var(--muted2); font-size: 12.5px;
+      font-family: 'DM Sans', sans-serif;
+      padding: 0; transition: color 0.2s; position: relative; width: 100%;
+    }
+    .copy-email-btn:hover { color: var(--accent); }
+    .copy-toast {
+      position: absolute; right: 0; top: -26px;
+      background: var(--accent); color: #050a06;
+      font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 4px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap;
+    }
+    .copy-toast.show { opacity: 1; }
+
+    /* Stats */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; padding: 40px 0 0;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 14px; text-align: center;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .stat:hover { border-color: #2a3a4a; transform: translateY(-2px); }
+    .stat-number {
+      font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 10px; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+
+    /* Section */
+    .section { padding: 52px 0 0; }
+    .section-hd { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .section-hd-title {
+      font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+    }
+    .section-hd-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* Skills */
+    .skills-group { margin-bottom: 18px; }
+    .skills-label {
+      font-size: 11px; color: var(--accent); font-weight: 500;
+      letter-spacing: 0.07em; margin-bottom: 10px; text-transform: uppercase;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      background: var(--tag-bg); border: 1px solid var(--border);
+      color: #94a3b8; font-size: 12px; padding: 4px 13px;
+      border-radius: 4px; transition: all 0.2s; cursor: default;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(74,222,128,0.05); }
+
+    /* Exp Card */
+    .exp-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 26px 28px; margin-bottom: 18px;
+      position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.25s;
+    }
+    .exp-card::after {
+      content: ''; position: absolute; left: 0; top: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .exp-card:hover { border-color: #233040; transform: translateX(3px); }
+    .exp-card:hover::after { opacity: 1; }
+    .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 2px; }
+    .exp-company { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: #fff; }
+    .exp-badge { font-size: 11px; color: var(--muted2); background: var(--surface); border: 1px solid var(--border); padding: 3px 11px; border-radius: 20px; white-space: nowrap; }
+    .exp-role { color: var(--accent2); font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .exp-loc { font-size: 11.5px; color: var(--muted); margin-bottom: 18px; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .exp-bullets li { font-size: 13px; color: #718096; line-height: 1.7; padding-left: 18px; position: relative; }
+    .exp-bullets li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 3px; }
+    .exp-bullets li strong { color: #cbd5e0; font-weight: 500; }
+
+    /* Edu */
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px 28px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .edu-school { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
+    .edu-deg { color: var(--accent2); font-size: 13px; margin-top: 3px; }
+    .edu-yr { font-size: 12px; color: var(--muted2); border: 1px solid var(--border); padding: 4px 13px; border-radius: 20px; }
+
+    /* Footer */
+    footer {
+      margin-top: 80px; padding-top: 28px;
+      border-top: 1px solid var(--border);
+      text-align: center; font-size: 11.5px; color: var(--muted);
+      position: relative; z-index: 1;
+    }
+
+    /* Animations */
+    .fade-up { opacity: 0; transform: translateY(24px); animation: fadeUp 0.7s ease forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .d1 { animation-delay: 0s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.22s; }
+    .d4 { animation-delay: 0.32s; }
+    .d5 { animation-delay: 0.42s; }
+    .d6 { animation-delay: 0.52s; }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-name { font-size: 26px; }
+      .hero-contacts { flex-direction: row; flex-wrap: wrap; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .exp-card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero fade-up d1">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">Software Development Engineer</div>
+        <h1 class="hero-name">Pallavi Rai</h1>
+       <p class="hero-role">
+      Backend Engineer · <span>Golang | Microservices | Cloud Infrastructure</span>
+      </p>
+
+        <p class="hero-summary">
+        Results-driven Backend Engineer with 3+ years of experience designing and delivering high-availability Golang microservices in production environments. Experienced in Docker, Kubernetes, Jenkins, AWS SNS/SQS/API Gateway, distributed systems debugging, and concurrent programming using goroutines and channels. Passionate about building reliable, scalable backend platforms.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="Pallavi_Rai_Resume.pdf" download="Pallavi_Rai_Resume.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </a>
+          <a class="btn-secondary" href="https://www.linkedin.com/in/pallavi-rai01/" target="_blank">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-contacts">
+        <a class="contact-item" href="tel:8770962132">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </span>
+          8770962132
+        </a>
+
+        <button class="copy-email-btn" onclick="copyEmail()">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <span id="email-display"></span>
+          <span class="copy-toast" id="copy-toast">✓ Copied!</span>
+        </button>
+
+        <span class="contact-item">
+          <span class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          Gurugram, India
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-row fade-up d2">
+    <div class="stat"><div class="stat-number">3+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-number">15+</div><div class="stat-label">APIs Developed</div></div> 
+    <div class="stat"><div class="stat-number">3</div><div class="stat-label">Services Worked On</div></div>
+  </div>
+
+<!-- Technical Skills Section -->
+<div class="section fade-up d3">
+  <div class="section-hd">
+    <span class="section-hd-title">Technical Skills</span>
+    <div class="section-hd-line"></div>
+  </div>
+
+  <!-- Programming Languages -->
+  <div class="skills-group">
+    <div class="skills-label">Languages</div>
+    <div class="tags">
+      <span class="tag">Golang</span>
+      <span class="tag">Shell Scripting</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">SQL / NoSQL</span>
+    </div>
+  </div>
+
+  <!-- Core Expertise -->
+  <div class="skills-group">
+    <div class="skills-label">Core Expertise</div>
+    <div class="tags">
+      <span class="tag">Microservices</span>
+      <span class="tag">REST API Design</span>
+      <span class="tag">Concurrency</span>
+      <span class="tag">Distributed Systems</span>
+      <span class="tag">System Design</span>
+      <span class="tag">Production Debugging</span>
+    </div>
+  </div>
+
+  <!-- Tools, Frameworks & Cloud -->
+  <div class="skills-group">
+    <div class="skills-label">Technologies & Tools</div>
+    <div class="tags">
+      <span class="tag">Docker</span>
+      <span class="tag">Kubernetes</span>
+      <span class="tag">Jenkins</span>
+      <span class="tag">GitLab CI</span>
+      <span class="tag">AWS SNS</span>
+      <span class="tag">AWS SQS</span>
+      <span class="tag">API Gateway</span>
+      <span class="tag">Step Functions</span>
+      <span class="tag">Linux</span>
+      <span class="tag">Wireshark</span>
+      <span class="tag">Couchbase</span>
+    </div>
+  </div>
+</div>
+
+  <!-- EXPERIENCE -->
+  <div class="section fade-up d4">
+    <div class="section-hd">
+      <span class="section-hd-title">Experience</span>
+      <div class="section-hd-line"></div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <span class="exp-company"> Capgemini </span>
+        <span class="exp-badge">Nov 2022 – May 2026</span>
+      </div>
+      <div class="exp-role">Software Engineer Associate II</div>
+      <div class="exp-loc">📍 Gurugram </div>
+      <ul class="exp-bullets">
+
+<li>
+<strong>Golang Microservices:</strong>
+Designed, developed and maintained 3 production-grade Golang microservices handling
+high-throughput backend workflows while maintaining 99.9% uptime.
+</li>
+
+<li>
+<strong>Containerization:</strong>
+Architected and deployed containerized applications using Docker and Kubernetes,
+reducing environment-related deployment failures by nearly 40%.
+</li>
+
+<li>
+<strong>API Development:</strong>
+Designed and implemented 10+ RESTful APIs enabling low-latency communication
+between distributed backend services.
+</li>
+
+<li>
+<strong>Concurrent Processing:</strong>
+Improved backend task execution using goroutines and channels, increasing throughput
+and reducing response times for asynchronous workflows.
+</li>
+
+<li>
+<strong>AWS Integration:</strong>
+Worked with AWS SNS, SQS and API Gateway to enable event-driven communication
+and workflow orchestration across services.
+</li>
+
+<li>
+<strong>Testing & Quality:</strong>
+Created 50+ shell-based automated test scripts reducing manual QA effort by 30%
+and improving regression testing coverage.
+</li>
+
+<li>
+<strong>Production Support:</strong>
+Led root-cause analysis for critical production incidents using Linux debugging tools,
+logs, strace and network diagnostics, reducing MTTR.
+</li>
+
+<li>
+<strong>Cross-functional Collaboration:</strong>
+Worked closely with Product, QA and DevOps teams for requirement gathering,
+code reviews and technical documentation.
+</li>
+
+</ul>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section fade-up d5">
+    <div class="section-hd">
+      <span class="section-hd-title">Education</span>
+      <div class="section-hd-line"></div>
+    </div>
+     <div class="edu-card">
+      <div>
+        <div class="edu-school"> Mahaveer Academy of Technology and Science University </div>
+        <div class="edu-deg">Masters of Computer Application</div>
+      </div>
+      <div class="edu-yr">2019 – 2021 &nbsp;·&nbsp; Raipur C.G.</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-school">Indira Gandhi National Tribal University</div>
+        <div class="edu-deg">Bachelor of Vocational</div>
+      </div>
+      <div class="edu-yr">2016 – 2019 &nbsp;·&nbsp; Amarkantak M.P.</div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer class="fade-up d6">
+  <p>Pallavi Rai &nbsp;·&nbsp; Backend Engineer &nbsp;·&nbsp; Golang &nbsp;·&nbsp; Microservices &nbsp;·&nbsp; Cloud Infrastructure </p>
+  <p style="margin-top:5px; font-size:10.5px; opacity:0.5;">© 2026</p>
+</footer>
+
+<script>
+  // Assemble email via JS so Cloudflare cannot detect or obfuscate it
+  (function() {
+    var u = 'pallavi.b.rai';
+    var d = 'gmail' + '.' + 'com';
+    var email = u + '\u0040' + d;
+    document.getElementById('email-display').textContent = email;
+  })();
+
+  function copyEmail() {
+    var u = 'pallavi.b.rai';
+    var d = 'gmail' + '.' + 'com';
+    var email = u + '@' + d;
+    navigator.clipboard.writeText(email).then(function() {
+      var toast = document.getElementById('copy-toast');
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
